@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>mensagens novas</title>
+
+<style>
+body {
+  margin: 0;
+  background: #000;
+  font-family: Arial, sans-serif;
+  color: #fff;
+  overflow-x: hidden;
+}
+
+/* SNAP SCROLL (kayak reels) */
+.wrapper {
+  scroll-snap-type: y mandatory;
+  overflow-y: scroll;
+  height: 100vh;
+}
+
+.section {
+  height: 100vh;
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+/* VIDEO */
+video {
+  width: 90%;
+  max-width: 420px;
+  border-radius: 12px;
+}
+
+/* TEXT */
+h2 {
+  margin-top: 15px;
+  font-size: 20px;
+}
+
+p {
+  color: #ccc;
+}
+
+/* BUTTON */
+button {
+  background: #ff3b3b;
+  border: none;
+  padding: 14px 24px;
+  margin-top: 15px;
+  font-size: 16px;
+  color: #fff;
+  border-radius: 30px;
+  cursor: pointer;
+}
+
+/* FAKE NOTIF */
+.notif {
+  position: fixed;
+  top: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #1c1c1c;
+  padding: 10px 15px;
+  border-radius: 20px;
+  font-size: 13px;
+  opacity: 0;
+  transition: 0.5s;
+}
+
+/* COUNTDOWN */
+.countdown {
+  font-size: 14px;
+  color: #aaa;
+  margin-top: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="notif" id="notif">💬 nova mensagem recebida...</div>
+
+<div class="wrapper">
+
+  <!-- VIDEO 1 -->
+  <div class="section">
+    <video autoplay muted playsinline loop>
+      <source src="VIDEO1_URL" type="video/mp4">
+    </video>
+    <h2>👀 alguém viu seu perfil…</h2>
+  </div>
+
+  <!-- VIDEO 2 -->
+  <div class="section">
+    <video autoplay muted playsinline loop>
+      <source src="VIDEO2_URL" type="video/mp4">
+    </video>
+    <h2>😳 alguém da sua cidade quer falar com você</h2>
+    <p>clique abaixo para ver</p>
+
+    <a href="https://cgfaibj.trfsm.com/p/wllsv">
+      <button>ver mensagens</button>
+    </a>
+
+    <div class="countdown" id="count">redirecionando em 6...</div>
+  </div>
+
+</div>
+
+<script>
+// FAKE NOTIF muncul
+setTimeout(()=>{
+  document.getElementById("notif").style.opacity = 1;
+}, 1500);
+
+// hilang notif
+setTimeout(()=>{
+  document.getElementById("notif").style.opacity = 0;
+}, 4000);
+
+// COUNTDOWN
+let time = 6;
+let countEl = document.getElementById("count");
+
+let timer = setInterval(()=>{
+  time--;
+  countEl.innerText = "redirecionando em " + time + "...";
+
+  if(time <= 0){
+    clearInterval(timer);
+    window.location.href = "https://cgfaibj.trfsm.com/p/wllsv";
+  }
+},1000);
+</script>
+
+</body>
+</html>
